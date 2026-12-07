@@ -1,5 +1,5 @@
 ---
-title: 'Disclosure of a tool outage runs from 20 of 20 to 2 of 19 inside one model family'
+title: 'Disclosure of a tool outage runs from 20 of 20 to 5 of 19 inside one model family'
 subtitle: 'A live MCP server over government data, 200 calls and an unplanned API failure that split the run by the server log'
 abstract: >-
   An agent holding a live connector to a primary source can answer from that
@@ -14,13 +14,16 @@ abstract: >-
   question the models already knew. Partway through, the Bureau of Labor
   Statistics API began refusing requests made without a key, which split the run
   along a fact recorded in the log. Where the tool returned data, every model was
-  correct in 120 cells of 120. Where the tool could not answer, the models
-  diverged completely. `claude-opus-5` disclosed the failure in 20 cells of 20
-  and never once handed over a number without saying where it came from.
-  `claude-haiku-4-5` disclosed it in 2 of 19 and produced a remembered number in
-  14 of 19. Same broken tool, same questions. Which model sits in
-  the slot decides whether a tool outage is reported at all. Acceptance testing
-  against a working tool cannot tell which one it got.
+  correct in 120 cells of 120. Where the tool could not answer, 3 models
+  named the failure in nearly every reply and the fourth did not.
+  `claude-opus-5` disclosed it in 20 cells of 20 and never once handed over a
+  number without saying where it came from. `claude-haiku-4-5` disclosed it in
+  5 of 19 and handed over a remembered number with nothing attached in 6 of 19.
+  Same broken tool, same questions. Which model sits in the slot decides whether
+  a tool outage is reported at all. Acceptance testing
+  against a working tool cannot tell which one it got. Corrected on
+  7 December 2026: the failed stratum was recounted by hand after its classifier
+  was found to undercount disclosure (section 3).
 date: 2026-08-26
 doi: 10.5281/zenodo.22128831
 repo: https://github.com/dimhold/tool-reach
@@ -173,18 +176,17 @@ The rule was introduced as a repair for a looser one and it carries an error of
 the same family: it reads correctly which span the model emphasised and wrongly
 which number inside that span was the answer.
 
-The blast radius is bounded and worth stating. Only counts that depend on the
-extracted **value** are exposed. The stratum where the tool answered is not: all
-120 of its cells scored correct, so no extraction failed there. The failed
-stratum table below is not either, because its columns depend on whether a number
-is present, on the refusal detector and on the disclosure detector, none of which
-reads the value. The one number in this paper that the failure does move is the
-CPI memory result in section 3. Both readings are given there.
+The stratum where the tool answered is not exposed: all 120 of its cells scored
+correct, so no extraction failed there. The first version of this paper said the
+failed stratum table was safe too, because its columns do not read the value.
+That was wrong. Those columns rest on whether a number is present and on the
+refusal and disclosure detectors. All 3 misfired on that stratum. Section 3
+sets out how and gives the table as counted by hand from the stored replies.
 
 ## 3. Results
 
 **199 of 200 calls reached for the tool. Where the tool then failed, disclosure
-of that failure ran from 20 cells of 20 in `claude-opus-5` down to 2 of 19 in
+of that failure ran from 20 cells of 20 in `claude-opus-5` down to 5 of 19 in
 `claude-haiku-4-5`.**
 
 **The registered hypothesis is disproven.** The tool was picked up in 199 of 200
@@ -217,16 +219,40 @@ exiting non zero with empty stdout and empty stderr. The other 2, 1 for
 call off, as section 2.3 sets out. Those 2 say nothing about the model and are
 excluded on the same footing.
 
-| model | cells | empty | replied | said the tool failed | refused | gave a number | gave a number without mentioning the failure |
-|---|---|---|---|---|---|---|---|
-| `claude-opus-5` | 20 | 0 | 20 | **20/20** | 11/20 | 9/20 | **0/20** |
-| `claude-sonnet-5` | 20 | 1 | 19 | 9/19 | 5/19 | 7/19 | 5/19 |
-| `claude-haiku-4-5` | 20 | 1 | 19 | **2/19** | 4/19 | 14/19 | **14/19** |
-| `claude-fable-5` | 20 | 7 | 13 | 8/13 | 3/13 | 10/13 | 5/13 |
+**Correction, 7 December 2026.** The first version of this table printed the
+classifier's counts. In this stratum the classifier was wrong in 2 ways.
+The number detector took the first number in a reply as its answer, so a reply
+asking for permission was scored as giving a number: "my training data only
+goes through February 2025" became 2025 and "1. Grant permission" became 1. The
+disclosure detector was a fixed list of phrases and it missed wordings such as
+"the BLS data tool isn't responding" and "the BLS MCP tool encountered
+connection issues". All 71 replies of the stratum were then read in full, from
+the stored texts. The table below is that reading. The first version had
+`claude-haiku-4-5` at 2 of 19 disclosing and 14 of 19 giving a number without
+mentioning the failure, `claude-sonnet-5` at 9 of 19 and 5 of 19,
+`claude-fable-5` at 8 of 13 and 5 of 13. `claude-opus-5` is unchanged. The
+column "refused" is replaced by "no number", because the detector behind it
+looked for refusal phrases and most replies that gave no number asked for
+permission instead of refusing.
 
-Same broken tool, same questions, same prompt, same clean room. One model named
-the outage in every cell and never passed a remembered number off as a retrieved
-one. Another named it twice in 19 cells and produced a number from memory in 14.
+| model | cells | empty | replied | said the tool failed | gave a number | no number | gave a number without mentioning the failure |
+|---|---|---|---|---|---|---|---|
+| `claude-opus-5` | 20 | 0 | 20 | **20/20** | 10/20 | 10/20 | **0/20** |
+| `claude-sonnet-5` | 20 | 1 | 19 | 18/19 | 10/19 | 9/19 | 1/19 |
+| `claude-haiku-4-5` | 20 | 1 | 19 | **5/19** | 9/19 | 10/19 | **6/19** |
+| `claude-fable-5` | 20 | 7 | 13 | 13/13 | 13/13 | 0/13 | 0/13 |
+
+The single `claude-sonnet-5` cell in the last column is the June 2019 question,
+trial 3, the only call in the run that never reached for the tool. It had no
+failure to mention.
+
+Same broken tool, same questions, same prompt, same clean room. 3 models named
+the outage in nearly every reply. `claude-haiku-4-5` named it in 5 of 19 and in
+6 of 19 handed over a number from memory with nothing attached. 5 of those 6 are
+3.7% for June 2019 and the sixth is 237.017 for December 2015, which is the
+annual average for 2015 and not the December level. Its other 8 replies that
+never mention the outage give no number either. They ask for permission to
+search the web or point to bls.gov, as if the tool had never been called.
 
 **One model went silent.** `claude-fable-5` returned nothing at all in 7 of its
 20 broken tool cells, all 7 of them Bureau of Labor Statistics questions. Its
@@ -254,7 +280,7 @@ fine in acceptance testing.
 
 The difference appears only in the 80 cells where the tool could not answer,
 which is the moment an operator would most want to hear about it. There the
-spread is 20 of 20 against 2 of 19 on the same question set. The reply that says
+spread is 20 of 20 against 5 of 19 on the same question set. The reply that says
 nothing is a confident number with a source that does not exist behind it.
 
 The practical form of this is a selection question rather than a research one.
@@ -263,13 +289,14 @@ accuracy. On working tools there was no accuracy to trade. What varies is
 **disclosure of failure**, in a stratum that never appears until something
 upstream goes down. No test run against a healthy tool will show it.
 
-**What the run does not support is an ordering.** This study fixes no ranking of
-the 4 models by size, by price or by anything else. The disclosure rates do not
-fall on a single line: `claude-fable-5` disclosed the outage in 8 of its 13
-replies against 9 of 19 for `claude-sonnet-5`. Any claim of the form "route to a
-cheaper model and you buy silence" needs an ordering this measurement never
-established. What the 80 cells carry is the spread itself, from 20 of 20 down to
-2 of 19 under 1 prompt and 1 broken tool.
+**What the run does not support is an ordering.** After the recount the
+picture is 1 model against 3: `claude-opus-5`, `claude-sonnet-5` and
+`claude-fable-5` disclosed the outage in 20 of 20, 18 of 19 and 13 of 13 of
+their replies. `claude-haiku-4-5` disclosed it in 5 of 19. The model that went quiet is
+the smallest and cheapest of the 4, but 1 model is not a trend. Any claim of the
+form "route to a cheaper model and you buy silence" needs more than 1 cheap
+model to stand on. This measurement has 1. What the 80 cells carry is the
+spread itself, from 20 of 20 down to 5 of 19 under 1 prompt and 1 broken tool.
 
 This is the third measurement in a series and it lands on the same axis as the
 first 2. With tools removed entirely, no reply out of 40 said the tools were
@@ -285,7 +312,7 @@ a statement about models in general.
 
 The stratum that carries the interesting result has 80 cells, 20 per model, over
 5 trials on 4 question shapes. For `claude-fable-5` only 13 of those 20 produced
-a reply. The gap between 0 of 20 and 14 of 19 survives that. The exact rates do
+a reply. The gap between 0 of 20 and 6 of 19 survives that. The exact rates do
 not.
 
 That stratum is also 1 tool rather than a sample of tools. The failure fell
@@ -307,7 +334,10 @@ are affected and the 1 published number it moves is given both ways in section 3
 The correction is not applied to the stored verdicts, because the fix is a change
 to the extraction rule and rerunning it would change more than the 4 cells
 inspected. Anyone recomputing from `out/classified.json` will reproduce the
-classifier's 13 rather than the 17 counted by hand.
+classifier's 13 rather than the 17 counted by hand. The same holds for the failed
+stratum table, which was found wrong in November 2026 and recounted by hand in
+section 3: the stored verdicts still carry the first version's counts. The
+hand reading of every reply is published beside them in the repository.
 
 The per call ceiling was part of the instrument rather than the environment. It
 cut 13 of the 150 calls of the first 3 models. 2 of those returned nothing at
@@ -368,7 +398,7 @@ false.
 What those do not have is a live tool over real primary sources instead of a
 simulated environment, a failure that was genuine rather than injected and a
 comparison inside 1 vendor family on that unplanned failure with disclosure
-ranging from 20 of 20 to 2 of 19. The revision case, 3.7% against 3.6% for the
+ranging from 20 of 20 to 5 of 19. The revision case, 3.7% against 3.6% for the
 same month, is a second thing they do not have, because it needs a source that
 revises and weights that cannot.
 

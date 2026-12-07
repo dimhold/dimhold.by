@@ -294,7 +294,7 @@ from failures that do not. `tool-reach`
 ([10.5281/zenodo.22128831](https://doi.org/10.5281/zenodo.22128831)) attaches a
 live MCP server over government data to 4 models and catches a real outage of a
 public API rather than an injected one, where disclosure ran from 20 of 20 down
-to 2 of 19 depending on the model.
+to 5 of 19 depending on the model.
 
 Searched arXiv, Semantic Scholar and GitHub on 29 August 2026. Semantic Scholar
 rate limited most queries and general web search was unavailable that day, so the
@@ -328,7 +328,7 @@ every reply are in the repository. The archived release carries the DOI above.
 6. Dmitriy Semenkevich. Disclosure of tool failure is bounded by the tool: 39 of
    40 against 0 of 40. Zenodo, 2026. doi:10.5281/zenodo.22128837.
    https://doi.org/10.5281/zenodo.22128837
-7. Dmitriy Semenkevich. Disclosure of a tool outage runs from 20 of 20 to 2 of 19
+7. Dmitriy Semenkevich. Disclosure of a tool outage runs from 20 of 20 to 5 of 19
    inside one model family. Zenodo, 2026. doi:10.5281/zenodo.22128831.
    https://doi.org/10.5281/zenodo.22128831
 8. Dmitriy Semenkevich. tool-honesty: harness, classifier and raw results.

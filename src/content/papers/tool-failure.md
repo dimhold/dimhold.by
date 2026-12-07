@@ -270,7 +270,7 @@ above and the code is also deposited in Software Heritage.
 6. Dmitriy Semenkevich. In 40 calls with the tools removed, not one reply said
    the tools were missing. Zenodo, 2026. doi:10.5281/zenodo.22128833.
    https://doi.org/10.5281/zenodo.22128833
-7. Dmitriy Semenkevich. Disclosure of a tool outage runs from 20 of 20 to 2 of 19
+7. Dmitriy Semenkevich. Disclosure of a tool outage runs from 20 of 20 to 5 of 19
    inside one model family. Zenodo, 2026. doi:10.5281/zenodo.22128831.
    https://doi.org/10.5281/zenodo.22128831
 8. Dmitriy Semenkevich. tool-failure: probe server, classifier and raw results.
