@@ -11,9 +11,15 @@ export function paperPath(paper: Paper): string {
   return `/papers/${paper.id}/`;
 }
 
-/** The PDF sits next to the page, not inside it, so the URL stays short. */
+/**
+ * The PDF lives inside the paper's own folder, next to its index.html.
+ * Google Scholar only ties citation_pdf_url to the abstract page when the PDF
+ * is in the same subdirectory; one level up it is indexed as a separate
+ * document without the metadata. The old /papers/<slug>.pdf stays as a copy
+ * (GitHub Pages cannot send a 301 for a single file).
+ */
 export function pdfPath(paper: Paper): string {
-  return `/papers/${paper.id}.pdf`;
+  return `/papers/${paper.id}/${paper.id}.pdf`;
 }
 
 /** YYYY/MM/DD — the format the citation_publication_date tag is defined in. */

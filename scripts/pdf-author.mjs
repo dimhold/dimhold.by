@@ -58,7 +58,8 @@ export async function stampAuthor(file, author = AUTHOR) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'papers');
-  for (const name of (await readdir(dir)).filter((n) => n.endsWith('.pdf')).sort()) {
+  const entries = await readdir(dir, { recursive: true });
+  for (const name of entries.filter((n) => n.endsWith('.pdf')).sort()) {
     const changed = await stampAuthor(path.join(dir, name));
     console.log(`${name}  ${changed ? 'author added' : 'already has an author'}`);
   }

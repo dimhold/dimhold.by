@@ -24,7 +24,7 @@
  * Usage: npm run pdf
  */
 import { spawn } from 'node:child_process';
-import { mkdir, readdir, stat } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -103,7 +103,10 @@ try {
   await waitForServer(`http://localhost:${PORT}/papers/`);
 
   for (const slug of slugs) {
-    const out = path.join(outDir, `${slug}.pdf`);
+    // Canonical copy sits in the paper's folder (Scholar needs it next to the
+    // abstract page); the flat /papers/<slug>.pdf is kept as a legacy copy.
+    await mkdir(path.join(outDir, slug), { recursive: true });
+    const out = path.join(outDir, slug, `${slug}.pdf`);
     await run(chrome, [
       '--headless=new',
       '--disable-gpu',
@@ -113,6 +116,7 @@ try {
     ]);
     // Chrome leaves the author property empty; see pdf-author.mjs.
     await stampAuthor(out);
+    await copyFile(out, path.join(outDir, `${slug}.pdf`));
     const { size } = await stat(out);
     console.log(`${slug}.pdf  ${(size / 1024).toFixed(0)} KB`);
   }
