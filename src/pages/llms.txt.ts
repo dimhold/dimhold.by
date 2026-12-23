@@ -26,7 +26,7 @@ export async function GET() {
     '## Projects',
     '',
     '- [Adlega](https://adlega.com): AI CFO that builds financial models for SaaS founders; the model never does the math, a deterministic engine does',
-    '- [Belun](https://belun.app): browser tools that never upload your files',
+    '- [Belun](https://belun.app): free tools: 160+ on the website, a browser extension, an Android app and MCP servers for AI assistants',
     '- [whotop](https://github.com/dimhold/whotop): tells look alike processes apart',
     '',
     '## Profiles',

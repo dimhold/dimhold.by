@@ -1,7 +1,7 @@
 ---
 import type { Dictionary } from '../i18n';
 import type { Post } from '../lib/blog';
-import { postPath, readingMinutes, fmtDate } from '../lib/blog';
+import { postPath, readingMinutes } from '../lib/blog';
 import { tagLabel, tagPath } from '../lib/tags';
 
 interface Props {
@@ -18,7 +18,6 @@ const { t, post } = Astro.props;
       links. Nesting them inside the anchor would be invalid HTML and a screen
       reader would read the card as one long name. */}
   <a class="post-card-link" href={postPath(post)}>
-    <span class="post-card-date">{fmtDate(post.data.date, t.lang)}</span>
     <h2 class="post-card-title">{post.data.title}</h2>
     <p class="post-card-desc">{post.data.description}</p>
     <span class="post-card-meta">
