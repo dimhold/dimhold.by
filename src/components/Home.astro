@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import figurine from '../assets/hero-figurine.png';
 import type { Dictionary } from '../i18n';
 import { socials } from '../i18n';
-import { postsFor, postPath, langBase, fmtDate } from '../lib/blog';
+import { postsFor, postPath, langBase } from '../lib/blog';
 import Masthead from './Masthead.astro';
 import SiteFooter from './SiteFooter.astro';
 import Findings from './home/Findings.astro';
@@ -159,7 +159,6 @@ const SPOT_AUDIO = { me: '/audio/dmitriy.mp3', bird: '/audio/kenar.mp3', dog: '/
         <div class="wr-list">
           {posts.map((p) => (
             <a class="wr-row reveal" href={postPath(p)}>
-              <span class="wr-date">{fmtDate(p.data.date, t.lang)}</span>
               <span>
                 <span class="wr-title">{p.data.title}</span>
                 <p class="wr-desc">{p.data.description}</p>

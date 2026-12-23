@@ -13,7 +13,6 @@ interface Entry {
   /** title */ t: string;
   /** description */ d: string;
   /** url */ u: string;
-  /** date, as printed */ n: string;
   /** tag labels */ g: string[];
   /** opening prose */ x: string;
 }
@@ -109,13 +108,10 @@ if (form && input && box) {
         li.className = 'post-row';
         const a = document.createElement('a');
         a.href = e.u;
-        const date = document.createElement('span');
-        date.className = 'post-row-date';
-        date.textContent = e.n;
         const title = document.createElement('span');
         title.className = 'post-row-title';
         title.textContent = e.t;
-        a.append(date, title);
+        a.append(title);
         li.append(a);
         list.append(li);
       }

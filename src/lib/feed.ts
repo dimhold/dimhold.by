@@ -21,7 +21,6 @@ export async function feed(context: APIContext, lang: Lang) {
     items: posts.map((p) => ({
       title: p.data.title,
       description: p.data.description,
-      pubDate: p.data.date,
       link: postPath(p),
     })),
   });

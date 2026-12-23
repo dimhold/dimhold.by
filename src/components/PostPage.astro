@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import type { Dictionary } from '../i18n';
 import type { Post } from '../lib/blog';
-import { langBase, readingMinutes, fmtDate, relatedTo } from '../lib/blog';
+import { langBase, readingMinutes, relatedTo } from '../lib/blog';
 import { tagLabel, tagPath } from '../lib/tags';
 import Masthead from './Masthead.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -26,8 +26,7 @@ const related = await relatedTo(post, t.lang);
   <a class="post-back" href={langBase(t.lang)}>← {t.blog.label}</a>
   <h1 class="post-title">{post.data.title}</h1>
   <p class="post-meta">
-    {fmtDate(post.data.date, t.lang)} · {readingMinutes(post.body)}
-    {t.blog.min}
+    {readingMinutes(post.body)} {t.blog.min}
   </p>
   <article class="prose">
     <Content />

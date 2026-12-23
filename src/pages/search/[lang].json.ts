@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import type { Lang } from '../../i18n';
-import { postsFor, postPath, fmtDate, searchExcerpt } from '../../lib/blog';
+import { postsFor, postPath, searchExcerpt } from '../../lib/blog';
 import { tagLabel } from '../../lib/tags';
 
 /**
@@ -20,7 +20,6 @@ export const GET: APIRoute = async ({ params }) => {
     t: p.data.title,
     d: p.data.description,
     u: postPath(p),
-    n: fmtDate(p.data.date, lang),
     g: p.data.tags.map((slug) => tagLabel(slug, lang)),
     x: searchExcerpt(p.body),
   }));
